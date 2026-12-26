@@ -3,6 +3,14 @@ on:
   schedule:
     - cron: "23 20 * * *"  # 2:08 AM in Nepal, after the day has finished
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/daily.yml
+      - scripts/update_data.py
+      - scripts/build_daily.py
+      - scripts/model.py
+      - scripts/forecast.py
 permissions:
   contents: write
 concurrency: daily-forecast
