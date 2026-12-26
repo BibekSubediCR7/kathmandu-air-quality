@@ -23,7 +23,7 @@ Just after 2 AM Nepal time, GitHub Actions:
 3. retrains the model and forecasts the average PM2.5 for the day that has just begun, using only readings up to midnight
 4. converts it to AQI and updates this page
 
-On the 3rd of each month it also compares Ridge with the other models on the last three complete months, to check that Ridge is still the right choice.
+On the 3rd of each month it also compares Ridge with the other models on all past months, including the newest one, to check that Ridge is still the right choice. See the [monthly review](reports/monthly_review.md).
 
 ## Results
 
@@ -63,3 +63,7 @@ python scripts/evaluate.py
 ```
 
 Fetching live readings needs a free OpenAQ key in the `OPENAQ_API_KEY` environment variable. Data updates and forecasts are committed automatically.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The data keeps the licences of its sources.

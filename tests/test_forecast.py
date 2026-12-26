@@ -53,4 +53,4 @@ def test_monthly_review_ignores_the_current_month():
     changed = data.copy()
     changed.loc[changed.index >= "2026-11-30", "target_pm25"] = 9999
     assert review(changed, today) == report
-    assert "September 2026 to November 2026" in report
+    assert "December 2025 to November 2026" in report
