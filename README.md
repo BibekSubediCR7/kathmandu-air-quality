@@ -23,6 +23,8 @@ Just after 2 AM Nepal time, GitHub Actions:
 3. retrains the model and forecasts the average PM2.5 for the day that has just begun, using only readings up to midnight
 4. converts it to AQI and updates this page
 
+On the 3rd of each month it also compares Ridge with the other models on the last three complete months, to check that Ridge is still the right choice.
+
 ## Results
 
 The model is Ridge regression. On 102 held-back days (September to December 2026) its average error was 5.2 µg/m³, against 6.5 for simply repeating the day before. Random Forest and gradient boosting were also tested.

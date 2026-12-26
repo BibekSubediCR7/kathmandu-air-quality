@@ -1,11 +1,9 @@
 name: Download history
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [scripts/download_history.py, scripts/download_weather.py]
 permissions:
   contents: write
+concurrency: daily-forecast
 jobs:
   download:
     runs-on: ubuntu-latest

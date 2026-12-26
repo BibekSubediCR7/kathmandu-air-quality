@@ -79,6 +79,13 @@ def main():
             rows = {row for rows in pool.map(read_pm25, keys) for row in rows}
         if not rows:
             sys.exit(f"No PM2.5 rows found for {name}")
+        # The archive runs days behind, so keep newer readings already saved.
+        saved = OUT / f"{name}.csv"
+        if saved.exists():
+            newest = max(row[0] for row in rows)
+            with open(saved, encoding="utf-8") as file:
+                rows |= {tuple(row) for row in list(csv.reader(file))[1:]
+                         if row[0] > newest}
         rows = sorted(rows)
         with open(OUT / f"{name}.csv", "w", newline="", encoding="utf-8") as file:
             writer = csv.writer(file)

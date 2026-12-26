@@ -8,6 +8,8 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).parents[1] / "scripts"))
 import forecast
 from build_daily import build
+from model import usable
+from monthly_review import review
 from update_data import merge
 
 NOW = datetime(2026, 12, 20, 20, 30, tzinfo=timezone.utc)  # 21 Dec in Nepal
@@ -42,3 +44,13 @@ def test_merge_updates_without_duplicates(tmp_path):
     path.write_text("time,v\n1,a\n2,b\n")
     assert merge(path, ["time", "v"], [("2", "new"), ("3", "c")]) == 1
     assert path.read_text().split() == ["time,v", "1,a", "2,new", "3,c"]
+
+
+def test_monthly_review_ignores_the_current_month():
+    data = usable(build())
+    today = pd.Timestamp("2026-12-03")
+    report = review(data, today)
+    changed = data.copy()
+    changed.loc[changed.index >= "2026-11-30", "target_pm25"] = 9999
+    assert review(changed, today) == report
+    assert "September 2026 to November 2026" in report

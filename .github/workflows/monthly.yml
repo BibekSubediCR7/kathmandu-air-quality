@@ -1,0 +1,31 @@
+name: Monthly model review
+on:
+  schedule:
+    - cron: "41 21 2 * *"  # 3:26 AM in Nepal on the 3rd
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: daily-forecast
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Compare the models
+        run: |
+          python scripts/monthly_review.py
+          cat reports/monthly_review.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit
+        run: |
+          git config user.name "BibekSubediCR7"
+          git config user.email "52853677+BibekSubediCR7@users.noreply.github.com"
+          git add reports/monthly_review.md
+          git diff --cached --quiet || git commit -m "docs: monthly model review"
+          git pull --rebase
+          git push
