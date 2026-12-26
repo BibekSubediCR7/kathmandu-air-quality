@@ -2,6 +2,8 @@
 
 Forecasting tomorrow's average PM2.5 and its AQI in Kathmandu, and checking every forecast against real sensor readings.
 
+**[Open the live dashboard](https://bibeksubedicr7.github.io/kathmandu-air-quality/)**
+
 <!-- forecast:start -->
 ## Latest forecast
 
