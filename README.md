@@ -1,8 +1,10 @@
 # Kathmandu Air Quality
 
-Forecasting tomorrow's average PM2.5 in Kathmandu, and checking every forecast against real sensor readings.
+Forecasting tomorrow's average PM2.5 and its AQI in Kathmandu, and checking every forecast against real sensor readings.
 
-**Status:** collecting data. No model has been trained yet.
+**Status:** data collected and explored. No model has been trained yet. Read the [exploratory analysis](reports/eda.md).
+
+![Daily PM2.5 at KIAS](reports/figures/timeline.png)
 
 ## Plan
 
@@ -17,6 +19,7 @@ Forecasting tomorrow's average PM2.5 in Kathmandu, and checking every forecast a
 |---|---|
 | [OpenAQ](https://openaq.org): Kathmandu Institute of Applied Sciences (KIAS), AirGradient sensor (CC BY 4.0) | Live readings, main station |
 | [OpenAQ](https://openaq.org): Golfutar, Ranibari, Gaushala and Teku, Green Decision Labs | Comparison and backup |
+| [Open-Meteo](https://open-meteo.com) (CC BY 4.0) | Day-ahead weather forecasts |
 | [OpenAQ](https://openaq.org): US Embassy Kathmandu | Past seasons (ends June 2026) |
 
 KIAS was chosen from 37 live stations because it has the most usable days. See the [station ranking](reports/stations.md).
