@@ -15,13 +15,17 @@ Forecasting tomorrow's average PM2.5 in Kathmandu, and checking every forecast a
 
 | Source | Used for |
 |---|---|
-| [OpenAQ](https://openaq.org): Teku Ward 12, Green Decision Labs (CC BY 4.0) | Live readings |
-| [OpenAQ](https://openaq.org): US Embassy Kathmandu | Past seasons |
+| [OpenAQ](https://openaq.org): Kathmandu Institute of Applied Sciences (KIAS), AirGradient sensor (CC BY 4.0) | Live readings, main station |
+| [OpenAQ](https://openaq.org): Golfutar, Ranibari, Gaushala and Teku, Green Decision Labs | Comparison and backup |
+| [OpenAQ](https://openaq.org): US Embassy Kathmandu | Past seasons (ends June 2026) |
+
+KIAS was chosen from 37 live stations because it has the most usable days. See the [station ranking](reports/stations.md).
 
 ## Limitations
 
-- The Teku station is a low-cost sensor, which can be less accurate than a government monitor, especially in humid weather.
-- Both stations have missing days. Gaps are left as gaps and never filled with invented values.
+- KIAS uses a low-cost sensor, which can be less accurate than a government monitor, especially in humid weather.
+- On the days they share, it reads higher than the US Embassy monitor. The two sites are about 8 km apart, so location may explain part of this.
+- Every station has missing days. Gaps are left as gaps and never filled with invented values.
 - One station describes its own neighbourhood, not the whole valley.
 
 ## Automation
