@@ -28,10 +28,21 @@ def load_hourly(station="kias"):
 
 
 def daily_pm25(hourly):
-    """Average each day, leaving days with too few hours empty."""
+    """Average each day, leaving days with too few hours empty.
+
+    OpenAQ stamps each reading at the end of its hour (00:45 covers 23:45 to
+    00:45), so most of every reading falls on the date in its stamp.
+    """
     days = hourly.groupby(hourly.index.normalize()).agg(["mean", "count"])
     days = days.asfreq("D")
     return days["mean"].where(days["count"] >= MIN_HOURS)
+
+
+def evening_pm25(hourly, first_hour, min_hours):
+    """Average the readings stamped from `first_hour` to midnight."""
+    part = hourly[hourly.index.hour >= first_hour]
+    days = part.groupby(part.index.normalize()).agg(["mean", "count"])
+    return days["mean"].where(days["count"] >= min_hours)
 
 
 def daily_weather():
@@ -48,14 +59,28 @@ def daily_weather():
         wind_v=("wind_v", "mean"))
 
 
-def build():
-    """Each row holds what is known on `date`, plus tomorrow's PM2.5."""
+def build(extra_day=None):
+    """Each row holds what is known at the end of `date`, plus tomorrow's PM2.5.
+
+    `extra_day` makes sure that date has a row, even with no readings.
+    """
     hourly, _ = load_hourly()
     pm = daily_pm25(hourly)
+    if extra_day is not None:
+        last = max(pm.index.max(), pd.Timestamp(extra_day))
+        pm = pm.reindex(pd.date_range(pm.index.min(), last))
     table = pd.DataFrame({"pm25": pm})
     table["pm25_yesterday"] = pm.shift(1)
     table["pm25_7day"] = pm.rolling(7, min_periods=5).mean()
-    table = table.join(daily_weather().shift(-1).add_suffix("_tomorrow"))
+    table["day_change"] = pm - table["pm25_yesterday"]
+    table["week_gap"] = pm - table["pm25_7day"]
+    table["evening_gap"] = evening_pm25(hourly, 18, 4) - pm
+    table["late_gap"] = evening_pm25(hourly, 21, 2) - pm
+    weather = daily_weather()
+    table = table.join(weather.shift(-1).add_suffix("_tomorrow"))
+    change = weather.shift(-1) - weather
+    table = table.join(change[["temp", "humidity", "rain", "pressure",
+                               "wind"]].add_suffix("_change"))
     tomorrow = table.index + pd.Timedelta(days=1)
     table["season_tomorrow"] = [SEASONS[m] for m in tomorrow.month]
     table["weekday_tomorrow"] = tomorrow.day_name()

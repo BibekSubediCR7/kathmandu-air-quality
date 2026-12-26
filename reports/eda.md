@@ -6,7 +6,7 @@ Data covers 1 May 2025 to 22 December 2026. PM2.5 is the daily average at KIAS, 
 
 1. **The baseline will be hard to beat.** "Tomorrow equals today" is already off by only 8.0 µg/m³ on average, or 11.9 AQI points.
 2. **Season drives the level.** The median is 84 µg/m³ in winter and 14 in the monsoon.
-3. **Weather tracks the season, not the daily change.** Temperature, humidity and rain correlate strongly with tomorrow's level, but hardly at all with the change from today.
+3. **Weather tracks the season, not the daily change.** Temperature, humidity and rain correlate strongly with tomorrow's level, but hardly at all with the change from today. Later work found that *changes* in the weather do help: see the [model comparison](model.md).
 4. **The data covers only one full winter,** so results for winter are less certain.
 
 ## Data quality
@@ -68,7 +68,7 @@ Checked with the 1.5 × IQR rule and with z-scores above 3.
 
 ![Correlations](figures/correlations.png)
 
-**Multicollinearity (VIF).** Three PM2.5 features overlap heavily: today (8.8), yesterday (12.3) and the 7-day average (12.9). Replacing the last two with "change since yesterday" and "difference from the 7-day average" brings every VIF to 4.5 or lower. The models will use those versions.
+**Multicollinearity (VIF).** Three PM2.5 features overlap heavily: today (8.8), yesterday (12.3) and the 7-day average (12.9). Replacing the last two with "change since yesterday" and "difference from the 7-day average" brings every VIF to 4.5 or lower. The models use those versions.
 
 **Categorical features.**
 
