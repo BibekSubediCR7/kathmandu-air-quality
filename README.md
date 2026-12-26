@@ -3,6 +3,15 @@
 Forecasting tomorrow's average PM2.5 and its AQI in Kathmandu, and checking every forecast against real sensor readings.
 
 <!-- forecast:start -->
+## Latest forecast
+
+**26 December 2026: AQI 199 (Unhealthy)**, average PM2.5 123.4 µg/m³
+
+Biggest influence: PM2.5 today (-8.4) µg/m³.
+
+No forecast has been scored yet.
+
+Every forecast is kept in [forecasts/log.csv](forecasts/log.csv).
 <!-- forecast:end -->
 
 ## How it works
