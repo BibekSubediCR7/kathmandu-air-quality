@@ -23,7 +23,7 @@ Every forecast is kept in [forecasts/log.csv](forecasts/log.csv).
 
 ## How it works
 
-Just after 2 AM Nepal time, GitHub Actions:
+Shortly after midnight in Nepal, GitHub Actions:
 
 1. downloads the newest sensor readings and weather forecast
 2. scores the earlier forecasts against what really happened

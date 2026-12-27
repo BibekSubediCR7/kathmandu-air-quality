@@ -1,7 +1,7 @@
 name: Daily forecast
 on:
   schedule:
-    - cron: "23 20 * * *"  # 2:08 AM in Nepal, after the day has finished
+    - cron: "7 19 * * *"  # 12:52 AM in Nepal, after the day has finished
   workflow_dispatch:
   push:
     branches: [main]
