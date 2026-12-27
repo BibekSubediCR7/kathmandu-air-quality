@@ -1,3 +1,4 @@
 date,method,forecast_pm25,forecast_aqi,category,baseline_pm25,main_reason,made_at_utc,actual_pm25,actual_aqi,error_pm25,baseline_error_pm25
 2026-12-26,Ridge,123.4,199,Unhealthy,123.3,PM2.5 today (-8.4),2026-12-26 04:35,111.9,191.0,11.5,11.4
-2026-12-27,Ridge,113.0,191,Unhealthy,111.9,PM2.5 today (-7.3),2026-12-26 23:50,,,,
+2026-12-27,Ridge,113.0,191,Unhealthy,111.9,PM2.5 today (-7.3),2026-12-26 23:50,129.3,205.0,-16.3,-17.4
+2026-12-28,Ridge,142.9,218,Very unhealthy,129.3,Evening compared with the whole day (+16.3),2026-12-27 22:51,,,,
