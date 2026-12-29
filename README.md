@@ -7,14 +7,14 @@ Forecasting tomorrow's average PM2.5 and its AQI in Kathmandu, and checking ever
 <!-- forecast:start -->
 ## Latest forecast
 
-**28 December 2026: AQI 218 (Very unhealthy)**, average PM2.5 142.9 µg/m³
+**29 December 2026: AQI 218 (Very unhealthy)**, average PM2.5 142.6 µg/m³
 
-Biggest influence: Evening compared with the whole day (+16.3) µg/m³.
+Biggest influence: PM2.5 today (-12.6) µg/m³.
 
-| Live results over 2 scored days | Average error (µg/m³) |
+| Live results over 3 scored days | Average error (µg/m³) |
 |---|---|
-| Forecast | 13.9 |
-| Baseline: same as the day before | 14.4 |
+| Forecast | 18.3 |
+| Baseline: same as the day before | 23.1 |
 
 ![Forecasts and actual values](reports/figures/forecast_vs_actual.png)
 
