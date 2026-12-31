@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from build_daily import build
+from build_daily import build, build_embassy
 from evaluate import MODELS, gain_interval, scores
 from forecast import nepal_today
 from model import usable, walk_forward
@@ -47,14 +47,15 @@ def decide(truth, guesses):
             f"could be chance ({interval}).")
 
 
-def review(data, today):
+def review(data, embassy, today):
     """Return the report for every complete month before `today`."""
     this_month = today.replace(day=1)
     last = this_month - pd.DateOffset(months=1)
     recent = this_month - pd.DateOffset(months=RECENT_MONTHS)
     # Keep only days whose answer falls before this month.
     data = data[data.index + pd.Timedelta(days=1) < this_month]
-    guesses = {name: walk_forward(make, data, FIRST_MONTH, last)
+    guesses = {name: walk_forward(make, data, FIRST_MONTH, last,
+                                  extra=[embassy])
                for name, make in MODELS.items()}
     rows = data.loc[guesses[CURRENT].index]
     truth = rows["target_pm25"]
@@ -70,12 +71,13 @@ def review(data, today):
                          truth[new], {n: g[new] for n, g in guesses.items()})
     lines += ["The decision uses all months. The latest months are shown to "
               "spot a model that is getting worse. Ridge and its inputs were "
-              "chosen using December 2025 to August 2026, which may favour it "
+              "chosen using some of these months, which may favour it "
               "slightly in the first table."]
     return "\n".join(lines) + "\n"
 
 
 if __name__ == "__main__":
-    report = review(usable(build()), nepal_today(datetime.now(timezone.utc)))
+    report = review(usable(build()), usable(build_embassy()),
+                    nepal_today(datetime.now(timezone.utc)))
     REPORT.write_text(report, encoding="utf-8")
     print(report)

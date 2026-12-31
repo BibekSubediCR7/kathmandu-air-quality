@@ -8,9 +8,10 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 from aqi import pm25_to_aqi
-from build_daily import build
-from model import COLUMNS, FEATURES, fit, predict, ridge, usable
+from build_daily import build, build_embassy
+from model import COLUMNS, GROUPS, fit, known_before, predict, ridge, usable
 
+MODEL_NAME = "Ridge v2"  # v1 made the forecasts for 26 to 31 December 2026
 LOG = Path("forecasts/log.csv")
 LOG_COLUMNS = ["date", "method", "forecast_pm25", "forecast_aqi", "category",
                "baseline_pm25", "main_reason", "made_at_utc", "actual_pm25",
@@ -24,14 +25,15 @@ def nepal_today(now):
 
 
 def main_reason(model, row):
-    """Name the feature that moved the forecast most."""
+    """Name the group of inputs that moved the forecast most."""
     scaler, linear = model[0], model[-1]
     parts = pd.Series(scaler.transform(row[COLUMNS])[0] * linear.coef_, COLUMNS)
-    name = parts.abs().idxmax()
-    return f"{FEATURES[name]} ({parts[name]:+.1f})"
+    totals = pd.Series({g: parts[names].sum() for g, names in GROUPS.items()})
+    name = totals.abs().idxmax()
+    return f"{name} ({totals[name]:+.1f})"
 
 
-def make_forecast(table, day, now):
+def make_forecast(table, embassy, day, now):
     """Forecast `day` using only what was known when the day before ended."""
     row = table.loc[[day - pd.Timedelta(days=1)]]
     today = row["pm25"].iloc[0]
@@ -39,9 +41,8 @@ def make_forecast(table, day, now):
         return None  # no reliable reading to start from
     if row[COLUMNS].notna().all(axis=None):
         # The answer for the newest training row must be from before `day`.
-        train = usable(table[table.index < day - pd.Timedelta(days=1)])
-        model = fit(ridge, train)
-        value, method = predict(model, row).iloc[0], "Ridge"
+        model = fit(ridge, known_before([usable(table), embassy], day))
+        value, method = predict(model, row).iloc[0], MODEL_NAME
         reason = main_reason(model, row)
     else:
         value, method, reason = today, "Same as today", "Some inputs missing"
@@ -102,7 +103,7 @@ def summary(log, day):
         lines += [f"**{day.day} {day:%B %Y}: AQI {row['forecast_aqi']:.0f} "
                   f"({row['category']})**, average PM2.5 "
                   f"{row['forecast_pm25']:.1f} µg/m³", ""]
-        if row["method"] == "Ridge":
+        if row["method"].startswith("Ridge"):
             lines += [f"Biggest influence: {row['main_reason']} µg/m³.", ""]
         else:
             lines += ["Some inputs were missing, so this repeats the day "
@@ -139,7 +140,7 @@ def main(now=None):
     # Today is still in progress, so never score it early.
     log = score(log, table[table.index < day])
     if f"{day:%Y-%m-%d}" not in set(log["date"]):
-        new = make_forecast(table, day, now)
+        new = make_forecast(table, usable(build_embassy()), day, now)
         if new:
             log = pd.DataFrame([*log.to_dict("records"), new],
                                columns=LOG_COLUMNS)

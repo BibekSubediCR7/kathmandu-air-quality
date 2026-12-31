@@ -1,4 +1,6 @@
-# Model comparison
+# Model comparison (version 1)
+
+This is the first model. See [version 2](model_v2.md) for the one running now.
 
 The model predicts the next day's average PM2.5 at KIAS, which is then converted to AQI.
 

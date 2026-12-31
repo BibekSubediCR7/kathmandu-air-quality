@@ -127,9 +127,9 @@ th:first-child, td:first-child { text-align: left; }
     </section>
 
     <section class="notes"><h2>About the forecast</h2>
-      <p>Each night, a Ridge regression model uses the past day's sensor readings and the weather forecast to predict the new day's average PM2.5. PM2.5 is fine dust small enough to reach deep into the lungs. The prediction is then converted to AQI.</p>
+      <p>Each night, a Ridge regression model uses the past day's hourly sensor readings and the weather forecast to predict the new day's average PM2.5. PM2.5 is fine dust small enough to reach deep into the lungs. The prediction is then converted to AQI. An improved version of the model took over on 1 January 2027.</p>
       <p>The readings come from one low-cost sensor at the Kathmandu Institute of Applied Sciences, so they describe that area and not the whole valley. The AQI covers PM2.5 only, using US EPA breakpoints. This is a student project, not an official health warning.</p>
-      <p><a href="https://github.com/BibekSubediCR7/kathmandu-air-quality">Code and data</a> · <a href="https://github.com/BibekSubediCR7/kathmandu-air-quality/blob/main/reports/model.md">How the model was tested</a></p>
+      <p><a href="https://github.com/BibekSubediCR7/kathmandu-air-quality">Code and data</a> · <a href="https://github.com/BibekSubediCR7/kathmandu-air-quality/blob/main/reports/model_v2.md">How the model was tested</a></p>
       <p class="muted">Made by Bibek Subedi. Data: OpenAQ, AirGradient and Open-Meteo.</p>
     </section>
   </div>

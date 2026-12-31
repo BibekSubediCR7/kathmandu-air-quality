@@ -1,4 +1,8 @@
-"""Compare the models with the baseline on dates they never saw."""
+"""Test the first version of the model on dates it never saw.
+
+Kept so that reports/model.md can be reproduced. See evaluate_v2.py for the
+model that is running now.
+"""
 import json
 from pathlib import Path
 
@@ -10,7 +14,7 @@ from statsmodels.stats.stattools import durbin_watson
 
 from aqi import pm25_to_aqi
 from build_daily import build
-from model import (COLUMNS, fit, gradient_boosting, predict, random_forest,
+from model import (V1_COLUMNS as COLUMNS, fit, gradient_boosting, predict, random_forest,
                    ridge, usable, walk_forward)
 
 MODELS = {"Ridge": ridge, "Random Forest": random_forest,
@@ -40,13 +44,13 @@ def gain_interval(truth, model, baseline, block=7, draws=5000):
 
 
 def main():
-    data = usable(build())
+    data = usable(build(), COLUMNS)
     data = data[data.index <= "2026-12-21"]  # frozen for this report
     result = {"rows": len(data)}
     for period, (first, last) in PERIODS.items():
         table, saved = {}, {}
         for name, make in MODELS.items():
-            saved[name] = walk_forward(make, data, first, last)
+            saved[name] = walk_forward(make, data, first, last, COLUMNS)
         rows = data.loc[saved["Ridge"].index]
         truth, today = rows["target_pm25"], rows["pm25"]
         table["Same as today"] = scores(truth, today)
@@ -81,14 +85,14 @@ def main():
     # Checks on the training data before the final test
     train = data[data.index + pd.Timedelta(days=1) < "2026-09-01"]
     result["train_mae"] = {
-        name: (predict(fit(make, train), train) - train["target_pm25"])
+        name: (predict(fit(make, train, COLUMNS), train, COLUMNS) - train["target_pm25"])
         .abs().mean() for name, make in MODELS.items()}
     scaled = (train[COLUMNS] - train[COLUMNS].mean()) / train[COLUMNS].std()
     matrix = scaled.assign(constant=1).to_numpy()
     result["vif"] = {c: variance_inflation_factor(matrix, i)
                      for i, c in enumerate(COLUMNS)}
-    model = fit(ridge, train)
-    fitted = predict(model, train)
+    model = fit(ridge, train, COLUMNS)
+    fitted = predict(model, train, COLUMNS)
     residual = train["target_pm25"] - fitted
     result["alpha"] = model[-1].alpha_
     result["coefficients"] = dict(zip(COLUMNS, model[-1].coef_))

@@ -34,9 +34,18 @@ On the 3rd of each month it also compares Ridge with the other models on all pas
 
 ## Results
 
-The model is Ridge regression. On 102 held-back days (September to December 2026) its average error was 5.2 µg/m³, against 6.5 for simply repeating the day before. Random Forest and gradient boosting were also tested.
+The model is Ridge regression. It was tested on 306 days, each predicted using only earlier data.
 
-- [Model comparison](reports/model.md)
+| | Average error (µg/m³) |
+|---|---|
+| Same as the day before | 8.9 |
+| Version 1 (live 26 to 31 December 2026) | 7.5 |
+| **Version 2 (live from 1 January 2027)** | **6.6** |
+
+Four non-linear models were also tested, and none did better.
+
+- [Version 2: what changed and why](reports/model_v2.md)
+- [Version 1: first model comparison](reports/model.md)
 - [Exploratory analysis](reports/eda.md)
 - [Station ranking](reports/stations.md)
 
@@ -49,7 +58,8 @@ The model is Ridge regression. On 102 held-back days (September to December 2026
 | [OpenAQ](https://openaq.org): Kathmandu Institute of Applied Sciences (KIAS), AirGradient sensor (CC BY 4.0) | Live readings, main station |
 | [OpenAQ](https://openaq.org): Golfutar, Ranibari, Gaushala and Teku, Green Decision Labs | Comparison and backup |
 | [Open-Meteo](https://open-meteo.com) (CC BY 4.0) | Day-ahead weather forecasts |
-| [OpenAQ](https://openaq.org): US Embassy Kathmandu | Past seasons (ends June 2026) |
+| [OpenAQ](https://openaq.org): US Embassy Kathmandu | Training data from 2017 to June 2026 |
+| [Department of Environment, Nepal](https://doenv.gov.np) | Checking KIAS against government stations |
 
 KIAS was chosen from 37 live stations because it has the most usable days.
 
@@ -57,7 +67,7 @@ KIAS was chosen from 37 live stations because it has the most usable days.
 
 - AQI here covers PM2.5 only, using the US EPA 2024 breakpoints.
 - KIAS uses a low-cost sensor, which can be less accurate than a government monitor, especially in humid weather.
-- On the days they share, it reads higher than the US Embassy monitor. The two sites are about 8 km apart, so location may explain part of this.
+- KIAS closely follows the government's Ratnapark station (correlation 0.975 on 167 days in 2025). It reads higher than the US Embassy monitor, about 8 km away.
 - Every station has missing days. Gaps are left as gaps and never filled with invented values.
 - One station describes its own neighbourhood, not the whole valley.
 
@@ -66,7 +76,7 @@ KIAS was chosen from 37 live stations because it has the most usable days.
 ```
 pip install -r requirements.txt
 python -m pytest
-python scripts/evaluate.py
+python scripts/evaluate_v2.py
 ```
 
 Fetching live readings needs a free OpenAQ key in the `OPENAQ_API_KEY` environment variable. Data updates and forecasts are committed automatically.
