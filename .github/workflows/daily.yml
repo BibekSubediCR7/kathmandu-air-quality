@@ -13,6 +13,8 @@ on:
       - scripts/forecast.py
 permissions:
   contents: write
+env:
+  TZ: Asia/Kathmandu  # date the commits by the day in Nepal
 concurrency: daily-forecast
 jobs:
   forecast:
