@@ -5,4 +5,5 @@ date,method,forecast_pm25,forecast_aqi,category,baseline_pm25,main_reason,made_a
 2026-12-29,Ridge,142.6,218,Very unhealthy,169.9,PM2.5 today (-12.6),2026-12-29 02:18,76.8,166.0,65.8,93.1
 2026-12-30,Ridge,70.1,161,Unhealthy,76.8,Gap from 7-day average (+10.8),2026-12-30 00:22,66.5,159.0,3.6,10.3
 2026-12-31,Ridge,60.2,154,Unhealthy,66.5,Gap from 7-day average (+10.9),2026-12-31 00:25,71.4,162.0,-11.2,-4.9
-2027-01-01,Ridge v2,91.8,176,Unhealthy,71.4,Pollution by time of day (+15.8),2027-01-01 00:16,,,,
+2027-01-01,Ridge v2,91.8,176,Unhealthy,71.4,Pollution by time of day (+15.8),2027-01-01 00:16,81.5,169.0,10.3,-10.1
+2027-01-02,Ridge v2,80.2,168,Unhealthy,81.5,Recent pollution (-7.3),2027-01-02 00:35,,,,

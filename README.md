@@ -7,14 +7,14 @@ Forecasting tomorrow's average PM2.5 and its AQI in Kathmandu, and checking ever
 <!-- forecast:start -->
 ## Latest forecast
 
-**1 January 2027: AQI 176 (Unhealthy)**, average PM2.5 91.8 µg/m³
+**2 January 2027: AQI 168 (Unhealthy)**, average PM2.5 80.2 µg/m³
 
-Biggest influence: Pollution by time of day (+15.8) µg/m³.
+Biggest influence: Recent pollution (-7.3) µg/m³.
 
-| Live results over 6 scored days | Average error (µg/m³) |
+| Live results over 7 scored days | Average error (µg/m³) |
 |---|---|
-| Forecast | 22.6 |
-| Baseline: same as the day before | 29.6 |
+| Forecast | 20.8 |
+| Baseline: same as the day before | 26.8 |
 
 ![Forecasts and actual values](reports/figures/forecast_vs_actual.png)
 
